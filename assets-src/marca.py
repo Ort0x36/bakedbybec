@@ -53,6 +53,15 @@ def selo(cls="", aro=ARO, fundo=SELO, label=True):
     g = f'<g transform="translate({100 - W*k/2:.1f} {100 - H*k/2 - 4:.1f}) scale({k:.4f})">{letras()}</g>'
     return f'<svg class="{cls}" viewBox="0 0 200 200" {al}><circle cx="100" cy="100" r="99" style="fill:{aro}"/><circle cx="100" cy="100" r="92" style="fill:{fundo}"/>{g}</svg>'
 
+def selo_forte(cls="", label=True):
+    """Proposta (sem rebrand): o mesmo selo, com o letreiro em branco e maior, de borda a borda.
+    Branco sobre o rosa tem mais contraste que o rosa claro, e o nome fica legível no tamanho do story."""
+    al = 'role="img" aria-label="Baked By Bec"' if label else 'aria-hidden="true"'
+    k = 190 / W
+    g = f'<g clip-path="url(#sf-c)"><g transform="translate({100 - W*k/2:.1f} {100 - H*k/2 - 2:.1f}) scale({k:.4f})">{letras(face="#FFFFFF", sombra=FRAMB)}</g></g>'
+    return (f'<svg class="{cls}" viewBox="0 0 200 200" {al}><defs><clipPath id="sf-c"><circle cx="100" cy="100" r="96"/></clipPath></defs>'
+            f'<circle cx="100" cy="100" r="99" style="fill:{ARO}"/><circle cx="100" cy="100" r="92" style="fill:{SELO}"/>{g}</svg>')
+
 if __name__ == "__main__":
     import sys
     from playwright.sync_api import sync_playwright
