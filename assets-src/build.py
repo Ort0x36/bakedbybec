@@ -5,7 +5,7 @@ Logo: marca.py (vetorizado do original por vetorizar.py). Fotos: fotos.py."""
 import pathlib, sys, urllib.parse
 HERE = pathlib.Path(__file__).resolve().parent; SITE_DIR = HERE.parent
 sys.path.insert(0, str(HERE)); import marca
-SITE = "https://NOME.vercel.app/"
+SITE = "https://bakedbybec.vercel.app/"
 OG_VER = 1
 PREVIEW = True   # noindex enquanto for prévia
 
