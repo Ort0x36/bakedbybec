@@ -65,6 +65,26 @@ def selo_txt():
             f'<text style="font:700 17px \'Radio Canada Big\',sans-serif;fill:#fff;letter-spacing:1px"><textPath href="#cir" textLength="462">{txt}</textPath></text>'
             + marca.estrela(100, 100, 40, cor="#CC0A5D", borda="#CC0A5D") + '</svg>')
 
+def lacre():
+    """Adesivo de caixa que fecha a etiqueta quando o pedido está pronto (borda de conchinhas, como bico de confeitar)."""
+    import math
+    n = 16; R1, R2 = 46, 41; d = ""
+    for k in range(n):
+        a0 = 2 * math.pi * k / n; a1 = 2 * math.pi * (k + 1) / n; am = (a0 + a1) / 2
+        x0, y0 = 50 + R2 * math.cos(a0), 50 + R2 * math.sin(a0)
+        xm, ym = 50 + (R1 + 6) * math.cos(am), 50 + (R1 + 6) * math.sin(am)
+        x1, y1 = 50 + R2 * math.cos(a1), 50 + R2 * math.sin(a1)
+        d += (f"M{x0:.1f} {y0:.1f}" if k == 0 else "") + f"Q{xm:.1f} {ym:.1f} {x1:.1f} {y1:.1f}"
+    return ('<svg viewBox="0 0 100 100">'
+            f'<path d="{d}Z" style="fill:#CC0A5D"/><circle cx="50" cy="50" r="35" style="fill:none;stroke:#FBC2E0;stroke-width:2;stroke-dasharray:3 4"/>'
+            '<text x="50" y="50" text-anchor="middle" style="font:400 21px \'Bagel Fat One\',sans-serif;fill:#fff">Ready</text>'
+            '<text x="50" y="67" text-anchor="middle" style="font:700 13px \'Radio Canada Big\',sans-serif;fill:#FBC2E0;letter-spacing:.5px">FOR BEC</text></svg>')
+
+MAPA_PIN = ('<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" style="fill:#1F2D4A"/>'
+            '<path d="M14 70 Q30 62 48 68 T82 64" style="fill:none;stroke:#2A3B5E;stroke-width:8;stroke-linecap:round"/>'
+            '<path d="M48 16a19 19 0 0 0-19 19c0 14 19 34 19 34s19-20 19-34a19 19 0 0 0-19-19z" style="fill:#FB5AA2"/>'
+            '<path d="M48 25l2.6 7.4 7.4 2.6-7.4 2.6L48 45l-2.6-7.4L38 35l7.4-2.6z" style="fill:#fff"/></svg>')
+
 ICS = {
  "ESTRELA": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 7.8L22 11l-7.8 2.2L12 21l-2.2-7.8L2 11l7.8-2.2z" style="fill:currentColor"/></svg>',
  "BOLO_IC": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 5 0M12 12V8M12 5.5a1.2 1.2 0 0 0 0-2.4"/></svg>',
@@ -87,6 +107,8 @@ I = {
  "BICO": bico(),
  "BOLO": bolo(),
  "FATIA": fatia(),
+ "LACRE": lacre(),
+ "MAPA_PIN": MAPA_PIN,
  "DRIP_ROSA": drip("#FB5AA2"),
  "DRIP_PAPEL": drip("#FFF6F9"),
  "WA": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>',
